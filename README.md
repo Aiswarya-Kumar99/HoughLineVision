@@ -1,0 +1,5 @@
+Voting Scheme : Single-bin voting for each edge pixel and each discretized θ, compute ρ = y·cos(θ) − x·sin(θ) and increment the single nearest accumulator bin. The chosen resolution is fine enough that single-bin votes still produce sharp, well-localized peaks.
+
+Peak Detection : Threshold + greedy Non-Maximum Suppression. All bins above hough_threshold are sorted by vote count. Each top bin is accepted as a line, then a 20-bin radius window around it is suppressed so nearby bins from the same line don't get double-counted.
+
+Line Segment Algorithm : After detecting each Hough peak, re-run Canny on the original image and find edge pixels within 2px perpendicular distance of the detected line. Project those pixels onto the line axis to get 1D positions, then split into segments wherever a gap > 10px appears. Discard any segment shorter than 20px. Draw only the surviving segments, not the full infinite line.
